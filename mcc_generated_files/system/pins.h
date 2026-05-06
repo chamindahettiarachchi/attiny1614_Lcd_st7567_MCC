@@ -38,6 +38,25 @@
 #include <avr/io.h>
 #include "./port.h"
 
+//get/set IO_PA1 aliases
+#define IO_PA1_SetHigh() do { PORTA_OUTSET = 0x2; } while(0)
+#define IO_PA1_SetLow() do { PORTA_OUTCLR = 0x2; } while(0)
+#define IO_PA1_Toggle() do { PORTA_OUTTGL = 0x2; } while(0)
+#define IO_PA1_GetValue() (VPORTA.IN & (0x1 << 1))
+#define IO_PA1_SetDigitalInput() do { PORTA_DIRCLR = 0x2; } while(0)
+#define IO_PA1_SetDigitalOutput() do { PORTA_DIRSET = 0x2; } while(0)
+#define IO_PA1_SetPullUp() do { PORTA_PIN1CTRL  |= PORT_PULLUPEN_bm; } while(0)
+#define IO_PA1_ResetPullUp() do { PORTA_PIN1CTRL  &= ~PORT_PULLUPEN_bm; } while(0)
+#define IO_PA1_SetInverted() do { PORTA_PIN1CTRL  |= PORT_INVEN_bm; } while(0)
+#define IO_PA1_ResetInverted() do { PORTA_PIN1CTRL  &= ~PORT_INVEN_bm; } while(0)
+#define IO_PA1_DisableInterruptOnChange() do { PORTA.PIN1CTRL = (PORTA.PIN1CTRL & ~PORT_ISC_gm) | 0x0 ; } while(0)
+#define IO_PA1_EnableInterruptForBothEdges() do { PORTA.PIN1CTRL = (PORTA.PIN1CTRL & ~PORT_ISC_gm) | 0x1 ; } while(0)
+#define IO_PA1_EnableInterruptForRisingEdge() do { PORTA.PIN1CTRL = (PORTA.PIN1CTRL & ~PORT_ISC_gm) | 0x2 ; } while(0)
+#define IO_PA1_EnableInterruptForFallingEdge() do { PORTA.PIN1CTRL = (PORTA.PIN1CTRL & ~PORT_ISC_gm) | 0x3 ; } while(0)
+#define IO_PA1_DisableDigitalInputBuffer() do { PORTA.PIN1CTRL = (PORTA.PIN1CTRL & ~PORT_ISC_gm) | 0x4 ; } while(0)
+#define IO_PA1_EnableInterruptForLowLevelSensing() do { PORTA.PIN1CTRL = (PORTA.PIN1CTRL & ~PORT_ISC_gm) | 0x5 ; } while(0)
+#define PA1_SetInterruptHandler IO_PA1_SetInterruptHandler
+
 //get/set RS_pin aliases
 #define RS_pin_SetHigh() do { PORTA_OUTSET = 0x10; } while(0)
 #define RS_pin_SetLow() do { PORTA_OUTCLR = 0x10; } while(0)
@@ -140,6 +159,27 @@
  * @return none
  */
 void PIN_MANAGER_Initialize();
+
+/**
+ * @ingroup  pinsdriver
+ * @brief Default Interrupt Handler for IO_PA1 pin. 
+ *        This is a predefined interrupt handler to be used together with the IO_PA1_SetInterruptHandler() method.
+ *        This handler is called every time the IO_PA1 ISR is executed. 
+ * @pre PIN_MANAGER_Initialize() has been called at least once
+ * @param none
+ * @return none
+ */
+void IO_PA1_DefaultInterruptHandler(void);
+
+/**
+ * @ingroup  pinsdriver
+ * @brief Interrupt Handler Setter for IO_PA1 pin input-sense-config functionality.
+ *        Allows selecting an interrupt handler for IO_PA1 at application runtime
+ * @pre PIN_MANAGER_Initialize() has been called at least once
+ * @param InterruptHandler function pointer.
+ * @return none
+ */
+void IO_PA1_SetInterruptHandler(void (* interruptHandler)(void)) ; 
 
 /**
  * @ingroup  pinsdriver

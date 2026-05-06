@@ -46,8 +46,10 @@ extern "C" {
 #include "../system/utils/compiler.h"
 #include "../system/clock.h"
 #include "../system/pins.h"
+#include "../vref/vref.h"
 #include "../system/interrupt.h"
 #include "../system/clock.h"
+#include "../adc/adc0.h"
 /**
  * @ingroup systemdriver
  * @brief This initializes the system module  This routine is called only once during system initialization, before calling any other API.

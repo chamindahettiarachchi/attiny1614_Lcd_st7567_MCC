@@ -37,7 +37,13 @@
   #include <string.h>
 #include <stdio.h>
 #include<util/delay.h>
+#include <stdint.h>
 int temp = 17;
+volatile adc_result_t adc_value = 0;
+volatile uint16_t voltage_mV = 0;
+volatile uint16_t temperature_x10 = 0;   // example: 237 = 23.7°C
+
+
 /*
     Main application
 */
@@ -52,13 +58,38 @@ char str[20];
     _delay_ms(200);
 
    lcd_clear();
-lcd_string(0, 0, "HELLO");
-lcd_string(0, 1, "TEST TEXT");
-lcd_string(0, 2, "[\\]^_`");
-sprintf(str,"Temperature = %d",temp);
-lcd_string(0, 3, str);
+//lcd_string(0, 0, "MY THERMOMETER");
+//lcd_string(0, 1, "ROOM TEMPERATURE");
+
+
 
     while(1)
     {
+        
+        uint32_t adc_sum = 0;
+
+        for (uint8_t i = 0; i < 16; i++)
+        {
+            adc_sum += ADC0_ChannelSelectAndConvert(IO_PA1);
+            _delay_ms(2);
+        }
+
+        adc_value = adc_sum / 16;
+
+        // ADC reference = VDD = 5000mV, ADC resolution = 10-bit
+       voltage_mV = ((uint32_t)adc_value * 5090UL) / 1023UL;
+
+        // LM35: 10mV = 1°C
+        // 238mV = 23.8°C
+        temperature_x10 = voltage_mV;
+
+        uint16_t temp_whole = temperature_x10 / 10;
+        uint16_t temp_decimal = temperature_x10 % 10;
+
+        lcd_string(0, 2, "                    ");   // clear old text
+       sprintf(str, "Temp = %u.%u `C", temp_whole, temp_decimal);
+        lcd_string(0, 2, str);
+
+        _delay_ms(500);
     }    
 }

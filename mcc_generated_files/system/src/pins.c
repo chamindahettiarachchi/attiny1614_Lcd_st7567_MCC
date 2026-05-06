@@ -34,6 +34,7 @@
 
 #include "../pins.h"
 
+static void (*IO_PA1_InterruptHandler)(void);
 static void (*RS_pin_InterruptHandler)(void);
 static void (*CS_pin_InterruptHandler)(void);
 static void (*SDA_pin_InterruptHandler)(void);
@@ -76,6 +77,7 @@ void PIN_MANAGER_Initialize()
     PORTMUX.CTRLD = 0x0;
 
   // register default ISC callback functions at runtime; use these methods to register a custom function
+    IO_PA1_SetInterruptHandler(IO_PA1_DefaultInterruptHandler);
     RS_pin_SetInterruptHandler(RS_pin_DefaultInterruptHandler);
     CS_pin_SetInterruptHandler(CS_pin_DefaultInterruptHandler);
     SDA_pin_SetInterruptHandler(SDA_pin_DefaultInterruptHandler);
@@ -83,6 +85,19 @@ void PIN_MANAGER_Initialize()
     RST_pin_SetInterruptHandler(RST_pin_DefaultInterruptHandler);
 }
 
+/**
+  Allows selecting an interrupt handler for IO_PA1 at application runtime
+*/
+void IO_PA1_SetInterruptHandler(void (* interruptHandler)(void)) 
+{
+    IO_PA1_InterruptHandler = interruptHandler;
+}
+
+void IO_PA1_DefaultInterruptHandler(void)
+{
+    // add your IO_PA1 interrupt custom code
+    // or set custom function using IO_PA1_SetInterruptHandler()
+}
 /**
   Allows selecting an interrupt handler for RS_pin at application runtime
 */
@@ -151,6 +166,10 @@ void RST_pin_DefaultInterruptHandler(void)
 ISR(PORTA_PORT_vect)
 { 
     // Call the interrupt handler for the callback registered at runtime
+    if(VPORTA.INTFLAGS & PORT_INT1_bm)
+    {
+       IO_PA1_InterruptHandler(); 
+    }
     if(VPORTA.INTFLAGS & PORT_INT4_bm)
     {
        RS_pin_InterruptHandler(); 

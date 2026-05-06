@@ -15,7 +15,7 @@
 
 
 /* -------- PIN MACROS -------- */
-#define RS_HIGH()   RS_pin_SetHigh()
+#define RS_HIGH()   RS_pin_SetHigh()//command
 #define RS_LOW()    RS_pin_SetLow()
 #define CS_HIGH()   CS_pin_SetHigh()
 #define CS_LOW()    CS_pin_SetLow()

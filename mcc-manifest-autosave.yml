@@ -2,7 +2,7 @@
 
 manifest_file_version: 1.0.0
 project: attiny1614_lcd_ERC13232FN_MCC
-creation_date: 2026-05-06T11:53:52.017+05:00[Asia/Tashkent]
+creation_date: 2026-05-06T13:39:26.912+05:00[Asia/Tashkent]
 operating_system: Windows 11
 mcc_mode: IDE
 mcc_mode_version: v6.30
@@ -22,5 +22,7 @@ modules:
 - {name: '@mchp-mcc/avr8-pin-manager', type: MELODY, version: 4.6.2}
 - {name: '@mchp-mcc/main-manager', type: MELODY, version: 3.1.2}
 - {name: '@mchp-mcc/pin-content-processor', type: MELODY, version: 3.10.0}
+- {name: '@mchp-mcc/scf-avr8-adc-v1', type: MELODY, version: 5.0.0}
 - {name: '@mchp-mcc/scf-avr8-clkctrl-v2', type: MELODY, version: 3.2.16}
 - {name: '@mchp-mcc/scf-avr8-interrupt-v1', type: MELODY, version: 5.0.12}
+- {name: '@mchp-mcc/scf-avr8-vref-v2', type: MELODY, version: 3.0.2}
